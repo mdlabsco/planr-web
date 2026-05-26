@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planr — Connexion réussie</title>
+    <link rel="icon" href="icon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --primary-hover: #4f46e5;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --text-color: #1e293b;
+            --text-light: #64748b;
+            --background: #f8fafc;
+        }
+
+        body {
+            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--background);
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253, 60%, 90%, 0.4) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(190, 60%, 90%, 0.4) 0, transparent 50%),
+                radial-gradient(at 50% 100%, hsla(339, 60%, 90%, 0.2) 0, transparent 50%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            color: var(--text-color);
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 24px;
+            padding: 40px 30px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+            box-sizing: border-box;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.08), 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+
+        /* Success Animation Icon */
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: block;
+            stroke-width: 3.5;
+            stroke: var(--success-color);
+            stroke-miterlimit: 10;
+            margin: 0 auto 24px auto;
+            box-shadow: inset 0px 0px 0px var(--success-color);
+            animation: fill-success .4s ease-in-out .4s forwards, scale-icon .3s ease-in-out .9s both;
+        }
+
+        .success-icon-circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 3.5;
+            stroke-miterlimit: 10;
+            stroke: var(--success-color);
+            fill: none;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+
+        .success-icon-check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            stroke: var(--success-color);
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+
+        /* Error Animation Icon */
+        .error-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: none;
+            stroke-width: 3.5;
+            stroke: var(--error-color);
+            stroke-miterlimit: 10;
+            margin: 0 auto 24px auto;
+            box-shadow: inset 0px 0px 0px var(--error-color);
+            animation: fill-error .4s ease-in-out .4s forwards, scale-icon .3s ease-in-out .9s both;
+        }
+
+        .error-icon-circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 3.5;
+            stroke-miterlimit: 10;
+            stroke: var(--error-color);
+            fill: none;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+
+        .error-icon-cross {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            stroke: var(--error-color);
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+
+        @keyframes stroke {
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes scale-icon {
+            0%, 100% {
+                transform: none;
+            }
+            50% {
+                transform: scale3d(1.1, 1.1, 1);
+            }
+        }
+
+        @keyframes fill-success {
+            100% {
+                box-shadow: inset 0px 0px 0px 40px rgba(16, 185, 129, 0.1);
+            }
+        }
+
+        @keyframes fill-error {
+            100% {
+                box-shadow: inset 0px 0px 0px 40px rgba(239, 68, 68, 0.1);
+            }
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 0 12px 0;
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .error-title {
+            background: linear-gradient(135deg, #ef4444 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin: 0 0 8px 0;
+            font-weight: 600;
+        }
+
+        .subtext {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin: 0 0 24px 0;
+            font-weight: 500;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            color: white;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 0.8em;
+            color: var(--text-light);
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            padding-top: 20px;
+            width: 100%;
+        }
+
+        .footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .footer a:hover {
+            color: var(--primary-hover);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Success Icon -->
+        <svg id="success-icon" class="success-icon" viewBox="0 0 52 52">
+            <circle class="success-icon-circle" cx="26" cy="26" r="25" fill="none"/>
+            <path class="success-icon-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+
+        <!-- Error Icon -->
+        <svg id="error-icon" class="error-icon" viewBox="0 0 52 52">
+            <circle class="error-icon-circle" cx="26" cy="26" r="25" fill="none"/>
+            <path class="error-icon-cross" fill="none" d="M16 16L36 36M36 16L16 36"/>
+        </svg>
+
+        <h1 id="title">Connexion réussie !</h1>
+        <p id="message">Votre compte a été connecté à Planr.</p>
+        <p id="submessage" class="subtext">Vous pouvez fermer cet onglet et retourner à l'application.</p>
+
+        <a id="launch-btn" href="#" class="btn">Ouvrir Planr</a>
+
+        <div class="footer">
+            <a href="/privacy">Politique de Confidentialité</a> / <a href="/privacy">Privacy Policy</a>
+            <br>
+            <span style="display: inline-block; margin-top: 8px; opacity: 0.8;">Contact : contact@myplanr.ca</span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Retrieve token hash from URL
+            const hash = window.location.hash;
+            const titleEl = document.getElementById('title');
+            const messageEl = document.getElementById('message');
+            const submessageEl = document.getElementById('submessage');
+            const launchBtn = document.getElementById('launch-btn');
+            const successIcon = document.getElementById('success-icon');
+            const errorIcon = document.getElementById('error-icon');
+
+            // Detect language (French by default, falls back to English if requested or preferred)
+            const isEnglish = navigator.language.startsWith('en') || window.location.search.includes('lang=en');
+
+            if (hash && (hash.includes('access_token=') || hash.includes('error='))) {
+                // If there's an error from Supabase auth
+                if (hash.includes('error=')) {
+                    const params = new URLSearchParams(hash.substring(1));
+                    const errorDesc = decodeURIComponent(params.get('error_description') || 'Authentication failed');
+                    
+                    successIcon.style.display = 'none';
+                    errorIcon.style.display = 'block';
+                    titleEl.classList.add('error-title');
+                    
+                    if (isEnglish) {
+                        titleEl.textContent = 'Authentication Failed';
+                        messageEl.textContent = 'An error occurred during sign-in.';
+                        submessageEl.textContent = errorDesc;
+                        launchBtn.textContent = 'Return to App';
+                    } else {
+                        titleEl.textContent = "Échec de l'authentification";
+                        messageEl.textContent = "Une erreur est survenue lors de la connexion.";
+                        submessageEl.textContent = errorDesc;
+                        launchBtn.textContent = "Retour à l'application";
+                    }
+                    
+                    launchBtn.href = 'planr://auth/callback' + hash;
+                    return;
+                }
+
+                // Success path
+                const deepLinkUrl = 'planr://auth/callback' + hash;
+                launchBtn.href = deepLinkUrl;
+
+                if (isEnglish) {
+                    titleEl.textContent = 'Connection Successful!';
+                    messageEl.textContent = 'Your account has been connected to Planr.';
+                    submessageEl.textContent = 'You can safely close this browser tab and return to the application.';
+                    launchBtn.textContent = 'Open Planr';
+                }
+
+                // Automatically trigger redirection to the deep link
+                window.location.href = deepLinkUrl;
+            } else {
+                // No token hash found - show error state
+                successIcon.style.display = 'none';
+                errorIcon.style.display = 'block';
+                titleEl.classList.add('error-title');
+                
+                if (isEnglish) {
+                    titleEl.textContent = 'Session Not Found';
+                    messageEl.textContent = 'No connection details were detected.';
+                    submessageEl.textContent = 'Please return to the Planr application and try logging in again.';
+                    launchBtn.textContent = 'Open Planr';
+                } else {
+                    titleEl.textContent = 'Session introuvable';
+                    messageEl.textContent = "Aucune information de connexion n'a été détectée.";
+                    submessageEl.textContent = "Veuillez retourner sur l'application Planr et réessayer la connexion.";
+                    launchBtn.textContent = 'Ouvrir Planr';
+                }
+                
+                launchBtn.href = 'planr://auth/callback';
+            }
+        })();
+    </script>
+</body>
+</html>
